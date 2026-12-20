@@ -105,16 +105,29 @@ class PrepareButton extends HookConsumerWidget {
                     color: Colors.white70,
                   ),
                 ),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    "${viewModelProvider.prepareTime}",
-                    style: GoogleFonts.barlowCondensed(
-                      fontSize: 70,
-                      color: Colors.white,
-                      height: 1,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        "${viewModelProvider.prepareTime}",
+                        style: GoogleFonts.barlowCondensed(
+                          fontSize: 70,
+                          color: Colors.white,
+                          height: 1,
+                        ),
+                      ),
                     ),
-                  ),
+                    Text(
+                      "sec",
+                      style: GoogleFonts.barlowCondensed(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white70,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -202,16 +215,29 @@ class BreakButton extends HookConsumerWidget {
                     color: Colors.white70,
                   ),
                 ),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    "${viewModelProvider.breakTime}",
-                    style: GoogleFonts.barlowCondensed(
-                      fontSize: 70,
-                      color: Colors.white,
-                      height: 1,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        "${viewModelProvider.breakTime}",
+                        style: GoogleFonts.barlowCondensed(
+                          fontSize: 70,
+                          color: Colors.white,
+                          height: 1,
+                        ),
+                      ),
                     ),
-                  ),
+                    Text(
+                      "sec",
+                      style: GoogleFonts.barlowCondensed(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white70,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

@@ -95,6 +95,9 @@ class ViewModel extends ChangeNotifier {
 
     if (secondsLeft != _model.remainingSeconds) {
       _model.remainingSeconds = secondsLeft;
+      if (secondsLeft == 2) {
+        phaseEnd();
+      }
       notifyListeners();
     }
 
@@ -150,10 +153,6 @@ class ViewModel extends ChangeNotifier {
     await _audioPlayer.play(AssetSource('audio/finished.mp3'));
   }
 
-  // Future<void> playBeep() async {
-  //   await _audioPlayer.play(AssetSource('audio/beep.mp3'));
-  // }
-
   Future<void> playPrepare() async {
     await _audioPlayer.play(AssetSource('audio/prepare.mp3'));
   }
@@ -170,6 +169,10 @@ class ViewModel extends ChangeNotifier {
     await _audioPlayer.play(AssetSource('audio/beep.mp3'));
     await beepFinished;
     await _audioPlayer.play(AssetSource('audio/break.mp3'));
+  }
+
+  Future<void> phaseEnd() async {
+    await _audioPlayer.play(AssetSource('audio/phase_end.mp3'));
   }
 
   @override

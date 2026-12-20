@@ -92,7 +92,7 @@ class EditRoundView extends HookConsumerWidget {
                       const SizedBox(height: 14),
 
                       SizedBox(
-                        height: 178,
+                        height: 111,
                         width: double.infinity,
                         child: CupertinoTheme(
                           data: const CupertinoThemeData(
