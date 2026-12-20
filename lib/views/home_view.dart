@@ -14,10 +14,10 @@ class HomeView extends HookConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             //Phase
-            Expanded(flex: 2, child: PhaseBar()),
+            Expanded(flex: 1, child: PhaseBar()),
 
             //Main timer
-            Expanded(flex: 6, child: TimerView()),
+            Expanded(flex: 7, child: TimerView()),
 
             //Edit button x3
             Expanded(

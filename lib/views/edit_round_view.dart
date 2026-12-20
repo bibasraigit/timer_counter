@@ -62,8 +62,15 @@ class EditRoundView extends HookConsumerWidget {
                         ),
                       ),
 
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 28),
 
+                      const Divider(
+                        height: 1,
+                        thickness: 1,
+                        color: Color(0xFF44454A),
+                      ),
+
+                      const SizedBox(height: 28),
                       Text(
                         "SET ROUNDS",
                         style: GoogleFonts.barlowCondensed(

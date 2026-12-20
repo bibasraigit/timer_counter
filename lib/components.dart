@@ -25,20 +25,19 @@ class TimerView extends HookConsumerWidget {
 
     return Container(
       color: Colors.black,
-      child: Center(
+      child: SizedBox.expand(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-          child: SizedBox.expand(
-            child: FittedBox(
-              fit: BoxFit.fill,
-              child: Text(
-                "$minutes:$seconds",
-                maxLines: 1,
-                style: GoogleFonts.barlowCondensed(
-                  fontSize: 200,
-                  color: Colors.white,
-                  fontWeight: FontWeight.w600,
-                ),
+          padding: const EdgeInsets.all(15),
+          child: FittedBox(
+            fit: BoxFit.fill,
+            child: Text(
+              "$minutes:$seconds",
+              maxLines: 1,
+              style: GoogleFonts.barlowCondensed(
+                fontSize: 200,
+                color: Colors.white,
+                fontWeight: FontWeight.w600,
+                height: 1,
               ),
             ),
           ),
@@ -116,24 +115,30 @@ class RoundButton extends HookConsumerWidget {
           onPressed: () => context.push(route),
           child: FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text.rich(
-              TextSpan(
-                style: GoogleFonts.barlowCondensed(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w200,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "ROUNDS LEFT",
+                  style: GoogleFonts.barlowCondensed(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white70,
+                  ),
                 ),
-                children: [
-                  const TextSpan(
-                    text: 'Rounds Left\n',
-                    style: TextStyle(fontSize: 22),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    "${viewModelProvider.roundsLeft}",
+                    style: GoogleFonts.barlowCondensed(
+                      fontSize: 76,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                      height: 1,
+                    ),
                   ),
-                  TextSpan(
-                    text: '${viewModelProvider.roundsLeft}',
-                    style: const TextStyle(fontSize: 50),
-                  ),
-                ],
-              ),
-              textAlign: TextAlign.center,
+                ),
+              ],
             ),
           ),
           splashColor: Colors.grey,
