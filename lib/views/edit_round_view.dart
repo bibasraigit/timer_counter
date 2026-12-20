@@ -14,7 +14,6 @@ class EditRoundView extends HookConsumerWidget {
     final viewModelProvider = ref.watch(viewModel);
     var timeSelected = viewModelProvider.workTime;
     var rounds = viewModelProvider.totalRounds;
-    final double deviceHeight = MediaQuery.of(context).size.height;
     final double deviceWidth = MediaQuery.of(context).size.width;
     return SafeArea(
       child: Column(
@@ -48,7 +47,7 @@ class EditRoundView extends HookConsumerWidget {
                 seconds: viewModelProvider.workTime,
               ),
               onTimerDurationChanged: (Duration value) {
-                print(value.inSeconds);
+                logger.d(value.inSeconds);
                 timeSelected = value.inSeconds;
               },
             ),

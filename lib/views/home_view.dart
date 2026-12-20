@@ -23,12 +23,10 @@ class HomeView extends HookConsumerWidget {
             Expanded(
               flex: 2,
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  PrepareButton(route: "/time/prepare"),
-                  RoundButton(route: "/round"),
-                  BreakButton(route: "/time/break"),
+                  Expanded(child: PrepareButton(route: "/time/prepare")),
+                  Expanded(child: RoundButton(route: "/round")),
+                  Expanded(child: BreakButton(route: "/time/break")),
                 ],
               ),
             ),

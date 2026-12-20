@@ -15,7 +15,7 @@ class TimerView extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final viewModelProvider = ref.watch(viewModel);
     // final double deviceHeight = MediaQuery.of(context).size.height;
-    // int remainingSeconds = viewModelProvider.remainingSeconds;
+
     String minutes = (viewModelProvider.remainingSeconds ~/ 60)
         .toString()
         .padLeft(2, '0');
@@ -43,27 +43,6 @@ class TimerView extends HookConsumerWidget {
         ),
       ),
     );
-
-    // return Container(
-    //   height: deviceHeight * 0.45,
-    //   color: Colors.black,
-    //   child: Center(
-    //     child: Transform.scale(
-    //       scaleX: 1.0,
-    //       scaleY: 1.45,
-    //       child: Text(
-    //         "$minutes:$seconds",
-    //         style: GoogleFonts.barlowCondensed(
-    //           fontSize: 200,
-    //           color: Colors.white,
-    //           fontWeight: FontWeight.w400,
-    //           letterSpacing: -3,
-    //           height: 1,
-    //         ),
-    //       ),
-    //     ),
-    //   ),
-    // );
   }
 }
 
@@ -126,36 +105,38 @@ class RoundButton extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final viewModelProvider = ref.watch(viewModel);
 
-    final double deviceHeight = MediaQuery.of(context).size.height;
-    final double deviceWidth = MediaQuery.of(context).size.width;
-    return MaterialButton(
-      height: deviceHeight * 0.16,
-      minWidth: (deviceWidth - 5) / 3,
-      elevation: 10,
-      onPressed: () {
-        context.push(route);
-      },
-      color: Color(0xff1E1F22),
-      child: Text.rich(
-        TextSpan(
-          style: GoogleFonts.barlowCondensed(
-            color: Colors.white,
-            fontWeight: FontWeight.w200,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 3),
+      child: SizedBox.expand(
+        child: MaterialButton(
+          color: const Color(0xff1E1F22),
+          padding: const EdgeInsets.all(4),
+          onPressed: () => context.push(route),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text.rich(
+              TextSpan(
+                style: GoogleFonts.barlowCondensed(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w200,
+                ),
+                children: [
+                  const TextSpan(
+                    text: 'Rounds Left\n',
+                    style: TextStyle(fontSize: 22),
+                  ),
+                  TextSpan(
+                    text: '${viewModelProvider.roundsLeft}',
+                    style: const TextStyle(fontSize: 50),
+                  ),
+                ],
+              ),
+              textAlign: TextAlign.center,
+            ),
           ),
-          children: [
-            const TextSpan(
-              text: 'Rounds Left\n',
-              style: TextStyle(fontSize: 22),
-            ),
-            TextSpan(
-              text: '${viewModelProvider.roundsLeft}',
-              style: const TextStyle(fontSize: 50),
-            ),
-          ],
+          splashColor: Colors.grey,
         ),
-        textAlign: TextAlign.center,
       ),
-      splashColor: Colors.grey,
     );
   }
 }
@@ -167,42 +148,38 @@ class BreakButton extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final viewModelProvider = ref.watch(viewModel);
 
-    final double deviceHeight = MediaQuery.of(context).size.height;
-    final double deviceWidth = MediaQuery.of(context).size.width;
-    return MaterialButton(
-      height: deviceHeight * 0.16,
-      minWidth: (deviceWidth - 5) / 3,
-      elevation: 10,
-      onPressed: () {
-        context.push(route);
-      },
-      color: Color(0xff1E1F22),
-      child: Text.rich(
-        TextSpan(
-          style: GoogleFonts.barlowCondensed(
-            color: Colors.white,
-            fontWeight: FontWeight.w200,
-          ),
-          children: [
-            const TextSpan(text: 'Break\n', style: TextStyle(fontSize: 22)),
-            TextSpan(
-              text: '${viewModelProvider.breakTime}',
-              style: const TextStyle(fontSize: 50),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 3),
+      child: SizedBox.expand(
+        child: MaterialButton(
+          color: const Color(0xff1E1F22),
+          padding: const EdgeInsets.all(4),
+          onPressed: () => context.push(route),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text.rich(
+              TextSpan(
+                style: GoogleFonts.barlowCondensed(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w200,
+                ),
+                children: [
+                  const TextSpan(
+                    text: 'Break\n',
+                    style: TextStyle(fontSize: 22),
+                  ),
+                  TextSpan(
+                    text: '${viewModelProvider.breakTime}',
+                    style: const TextStyle(fontSize: 50),
+                  ),
+                ],
+              ),
+              textAlign: TextAlign.center,
             ),
-          ],
+          ),
+          splashColor: Colors.grey,
         ),
-        textAlign: TextAlign.center,
       ),
-      // Text(
-      //   viewModelProvider.breakTime.toString(),
-      //   style: GoogleFonts.barlowCondensed(
-      //     fontSize: 50,
-      //     color: Colors.white,
-      //     fontWeight: FontWeight.w200,
-      //     letterSpacing: 1,
-      //   ),
-      // ),
-      splashColor: Colors.grey,
     );
   }
 }
@@ -211,8 +188,6 @@ class PlayButton extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final viewModelProvider = ref.watch(viewModel);
-    final double deviceHeight = MediaQuery.of(context).size.height;
-    final double deviceWidth = MediaQuery.of(context).size.width;
 
     return Padding(
       padding: const EdgeInsets.all(3),
@@ -241,31 +216,6 @@ class PlayButton extends HookConsumerWidget {
         ),
       ),
     );
-    // return MaterialButton(
-    //   height: deviceHeight * 0.14,
-    //   minWidth: deviceWidth - 100,
-    //   elevation: 10,
-    //   onPressed: () {
-    //     if (viewModelProvider.isRunning) {
-    //       viewModelProvider.pauseCountdown();
-    //     } else {
-    //       // if (viewModelProvider.isPaused == true) {}
-    //       viewModelProvider.startCountdown();
-    //     }
-    //   },
-    //   color: Color(0xffFF0000),
-    //   child: Text(
-    //     viewModelProvider.isRunning ? "PAUSE" : "START",
-    //     style: GoogleFonts.barlowCondensed(
-    //       fontSize: 25,
-    //       color: Colors.black,
-    //       fontWeight: FontWeight.w600,
-    //       letterSpacing: 1,
-    //       height: 1,
-    //     ),
-    //   ),
-    //   splashColor: Colors.grey,
-    // );
   }
 }
 
@@ -273,8 +223,6 @@ class ResetButton extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final viewModelProvider = ref.watch(viewModel);
-    final double deviceHeight = MediaQuery.of(context).size.height;
-    final double deviceWidth = MediaQuery.of(context).size.width;
 
     return Padding(
       padding: const EdgeInsets.all(3),
@@ -297,26 +245,6 @@ class ResetButton extends HookConsumerWidget {
         ),
       ),
     );
-    // return MaterialButton(
-    //   height: deviceHeight * 0.14,
-    //   minWidth: 95,
-    //   elevation: 10,
-    //   onPressed: () {
-    //     viewModelProvider.reset();
-    //   },
-    //   color: Color(0xffFF0000),
-    //   child: Text(
-    //     "RESET",
-    //     style: GoogleFonts.barlowCondensed(
-    //       fontSize: 25,
-    //       color: Colors.black,
-    //       fontWeight: FontWeight.w600,
-    //       letterSpacing: 1,
-    //       height: 1,
-    //     ),
-    //   ),
-    //   splashColor: Colors.grey,
-    // );
   }
 }
 
@@ -346,22 +274,5 @@ class PhaseBar extends HookConsumerWidget {
         ),
       ),
     );
-
-    //return Container(
-    //   height: deviceHeight * 0.14,
-    //   color: Colors.black,
-    //   child: Center(
-    //     child: Text(
-    //       viewModelProvider.phase,
-    //       style: GoogleFonts.barlowCondensed(
-    //         fontSize: 80,
-    //         color: Colors.white,
-    //         fontWeight: FontWeight.w500,
-    //         letterSpacing: -3,
-    //         height: 1,
-    //       ),
-    //     ),
-    //   ),
-    // );
   }
 }
