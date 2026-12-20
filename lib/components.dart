@@ -27,16 +27,18 @@ class TimerView extends HookConsumerWidget {
       color: Colors.black,
       child: Center(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          child: FittedBox(
-            fit: BoxFit.contain,
-            child: Text(
-              "$minutes:$seconds",
-              maxLines: 1,
-              style: GoogleFonts.barlowCondensed(
-                fontSize: 200,
-                color: Colors.white,
-                fontWeight: FontWeight.w600,
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+          child: SizedBox.expand(
+            child: FittedBox(
+              fit: BoxFit.fill,
+              child: Text(
+                "$minutes:$seconds",
+                maxLines: 1,
+                style: GoogleFonts.barlowCondensed(
+                  fontSize: 200,
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ),
