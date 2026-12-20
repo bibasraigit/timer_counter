@@ -19,7 +19,7 @@ class EditRoundView extends HookConsumerWidget {
     );
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.black,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -34,74 +34,90 @@ class EditRoundView extends HookConsumerWidget {
                       Text(
                         "SET WORK TIME",
                         style: GoogleFonts.barlowCondensed(
-                          fontSize: 45,
+                          fontSize: 40,
                           fontWeight: FontWeight.w600,
+                          color: Colors.white,
                         ),
                       ),
 
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 14),
 
-                      SizedBox(
-                        height: 216,
-                        width: double.infinity,
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: SizedBox(
-                            width: 320,
-                            height: 216,
-                            child: CupertinoTimerPicker(
-                              mode: CupertinoTimerPickerMode.ms,
-                              initialTimerDuration: Duration(
-                                seconds: viewModelProvider.workTime,
+                      CupertinoTheme(
+                        data: const CupertinoThemeData(
+                          brightness: Brightness.dark,
+                          textTheme: CupertinoTextThemeData(
+                            pickerTextStyle: TextStyle(
+                              fontSize: 28,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                        child: SizedBox(
+                          height: 210,
+                          width: double.infinity,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: SizedBox(
+                              width: 320,
+                              height: 210,
+                              child: CupertinoTimerPicker(
+                                mode: CupertinoTimerPickerMode.ms,
+                                backgroundColor: Colors.black,
+                                initialTimerDuration: Duration(
+                                  seconds: viewModelProvider.workTime,
+                                ),
+                                onTimerDurationChanged: (value) {
+                                  timeSelected.value = value.inSeconds;
+                                },
                               ),
-                              onTimerDurationChanged: (value) {
-                                timeSelected.value = value.inSeconds;
-                              },
                             ),
                           ),
                         ),
                       ),
 
-                      const SizedBox(height: 28),
+                      const SizedBox(height: 22),
 
-                      const Divider(
-                        height: 1,
-                        thickness: 1,
-                        color: Color(0xFF44454A),
-                      ),
+                      const Divider(color: Color(0xFF37393E), thickness: 2),
 
-                      const SizedBox(height: 28),
+                      const SizedBox(height: 22),
                       Text(
                         "SET ROUNDS",
                         style: GoogleFonts.barlowCondensed(
-                          fontSize: 45,
+                          fontSize: 40,
                           fontWeight: FontWeight.w600,
+                          color: Colors.white,
                         ),
                       ),
 
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 14),
 
                       SizedBox(
-                        height: 100,
+                        height: 178,
                         width: double.infinity,
-                        child: CupertinoPicker.builder(
-                          scrollController: roundController,
-                          itemExtent: 55,
-                          childCount: 99,
-                          onSelectedItemChanged: (index) {
-                            rounds.value = index + 1;
-                          },
-                          itemBuilder: (context, index) {
-                            return Center(
-                              child: Text(
-                                "${index + 1}",
-                                style: GoogleFonts.barlowCondensed(
-                                  fontSize: 45,
-                                  fontWeight: FontWeight.w500,
+                        child: CupertinoTheme(
+                          data: const CupertinoThemeData(
+                            brightness: Brightness.dark,
+                          ),
+                          child: CupertinoPicker.builder(
+                            scrollController: roundController,
+                            itemExtent: 56,
+                            childCount: 99,
+                            diameterRatio: 1.4,
+                            onSelectedItemChanged: (index) {
+                              rounds.value = index + 1;
+                            },
+                            itemBuilder: (context, index) {
+                              return Center(
+                                child: Text(
+                                  "${index + 1}",
+                                  style: GoogleFonts.barlowCondensed(
+                                    fontSize: 50,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                                 ),
-                              ),
-                            );
-                          },
+                              );
+                            },
+                          ),
                         ),
                       ),
                     ],
@@ -118,9 +134,12 @@ class EditRoundView extends HookConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: SizedBox(
-            height: 60,
+            height: 64,
             child: MaterialButton(
               color: const Color(0xffFF0000),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
               onPressed: () {
                 viewModelProvider.RoundsAndTimeTracker(
                   timeSelected.value,
@@ -128,7 +147,14 @@ class EditRoundView extends HookConsumerWidget {
                 );
                 context.pop();
               },
-              child: const Text("DONE"),
+              child: Text(
+                "DONE",
+                style: GoogleFonts.barlowCondensed(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                ),
+              ),
             ),
           ),
         ),

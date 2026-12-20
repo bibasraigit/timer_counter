@@ -22,7 +22,7 @@ class EditTimeView extends HookConsumerWidget {
     final selectedTime = useState(initialTime);
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.black,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -37,29 +37,42 @@ class EditTimeView extends HookConsumerWidget {
                       Text(
                         mode == "prepare" ? "SET PREPARE" : "SET BREAK",
                         style: GoogleFonts.barlowCondensed(
-                          fontSize: 45,
+                          fontSize: 42,
                           fontWeight: FontWeight.w600,
+                          color: Colors.white,
                         ),
                       ),
 
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 24),
 
-                      SizedBox(
-                        height: 216,
-                        width: double.infinity,
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: SizedBox(
-                            width: 320,
-                            height: 216,
-                            child: CupertinoTimerPicker(
-                              mode: CupertinoTimerPickerMode.ms,
-                              initialTimerDuration: Duration(
-                                seconds: initialTime,
+                      CupertinoTheme(
+                        data: const CupertinoThemeData(
+                          brightness: Brightness.dark,
+                          textTheme: CupertinoTextThemeData(
+                            pickerTextStyle: TextStyle(
+                              fontSize: 28,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                        child: SizedBox(
+                          height: 216,
+                          width: double.infinity,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: SizedBox(
+                              width: 320,
+                              height: 216,
+                              child: CupertinoTimerPicker(
+                                backgroundColor: Colors.black,
+                                mode: CupertinoTimerPickerMode.ms,
+                                initialTimerDuration: Duration(
+                                  seconds: initialTime,
+                                ),
+                                onTimerDurationChanged: (value) {
+                                  selectedTime.value = value.inSeconds;
+                                },
                               ),
-                              onTimerDurationChanged: (value) {
-                                selectedTime.value = value.inSeconds;
-                              },
                             ),
                           ),
                         ),
@@ -79,8 +92,12 @@ class EditTimeView extends HookConsumerWidget {
           padding: const EdgeInsets.all(12),
           child: SizedBox(
             height: 60,
+            width: double.infinity,
             child: MaterialButton(
               color: const Color(0xffFF0000),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
               onPressed: () {
                 if (mode == "prepare") {
                   viewModelProvider.PrepareTimeTracker(selectedTime.value);
@@ -89,7 +106,14 @@ class EditTimeView extends HookConsumerWidget {
                 }
                 context.pop();
               },
-              child: const Text("DONE"),
+              child: Text(
+                "DONE",
+                style: GoogleFonts.barlowCondensed(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                ),
+              ),
             ),
           ),
         ),
