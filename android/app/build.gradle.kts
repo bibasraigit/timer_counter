@@ -1,7 +1,17 @@
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+val keystorePropertiesFile = rootProject.file("key.porperties")
+val keystoreProperties = Properties().apply {
+    if(keystorePropertiesFile.exists()) {
+        load(FileInputStream(keystorePropertiesFile))
+    }
 }
 
 android {
@@ -28,6 +38,23 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
+
+    signingConfigs {
+        // If key.properties exists, create a "release" signing config from it
+        if (keystorePropertiesFile.exists()) {
+            create("release") {
+                val storeFileProp = keystoreProperties.getProperty("storeFile")
+                if (!storeFileProp.isNullOrBlank()) {
+                    storeFile = file(storeFileProp)
+                }
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
+        // debug signing stays as default
+    }
+
 
     buildTypes {
         release {
