@@ -1,8 +1,3 @@
-
----
-layout: default
----
-
 # Privacy Policy for Timer Counter
 
 **Last updated: December 22, 2026**
