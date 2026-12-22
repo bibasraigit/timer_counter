@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:timer_counter/components.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
@@ -63,31 +64,79 @@ class _HomeViewState extends State<HomeView> {
 
       // Existing timer layout unchanged.
       body: SafeArea(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          crossAxisAlignment: CrossAxisAlignment.center,
+        child: Stack(
           children: [
-            Expanded(flex: 1, child: PhaseBar()),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(flex: 1, child: PhaseBar()),
 
-            Expanded(flex: 7, child: TimerView()),
+                Expanded(flex: 7, child: TimerView()),
 
-            Expanded(
-              flex: 2,
-              child: Row(
-                children: [
-                  Expanded(child: PrepareButton(route: "/time/prepare")),
-                  Expanded(child: RoundButton(route: "/round")),
-                  Expanded(child: BreakButton(route: "/time/break")),
-                ],
-              ),
+                Expanded(
+                  flex: 2,
+                  child: Row(
+                    children: [
+                      Expanded(child: PrepareButton(route: "/time/prepare")),
+                      Expanded(child: RoundButton(route: "/round")),
+                      Expanded(child: BreakButton(route: "/time/break")),
+                    ],
+                  ),
+                ),
+
+                Expanded(
+                  flex: 2,
+                  child: Row(
+                    children: [
+                      Expanded(flex: 3, child: PlayButton()),
+                      Expanded(flex: 1, child: ResetButton()),
+                    ],
+                  ),
+                ),
+              ],
             ),
 
-            Expanded(
-              flex: 2,
-              child: Row(
-                children: [
-                  Expanded(flex: 3, child: PlayButton()),
-                  Expanded(flex: 1, child: ResetButton()),
+            // Privacy Policy menu - top right
+            Positioned(
+              top: 0,
+              right: 8,
+              child: PopupMenuButton<String>(
+                tooltip: 'More options',
+                icon: const Icon(
+                  Icons.more_vert,
+                  color: Colors.white70,
+                  size: 26,
+                ),
+                color: const Color(0xFF1E1F22),
+                onSelected: (value) async {
+                  if (value == 'privacy') {
+                    final url = Uri.parse(
+                      'https://bibasraigit.github.io/timer_counter/',
+                    );
+
+                    final opened = await launchUrl(
+                      url,
+                      mode: LaunchMode.externalApplication,
+                    );
+
+                    if (!opened && context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Could not open Privacy Policy'),
+                        ),
+                      );
+                    }
+                  }
+                },
+                itemBuilder: (context) => const [
+                  PopupMenuItem<String>(
+                    value: 'privacy',
+                    child: Text(
+                      'Privacy Policy',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
                 ],
               ),
             ),
