@@ -1,19 +1,33 @@
-# timer_counter
+# Timer Counter ⏱️
 
-A new Flutter project.
+A simple, customizable interval timer built with Flutter. Ideal for workouts, HIIT, studying, and other timed activities.
+
+## Features
+
+- ⏱️ Large, easy-to-read countdown
+- ⚙️ Customizable prepare, work, and break durations
+- 🔁 Adjustable number of rounds
+- 🔊 Audio alerts for phase transitions
+- ⏯️ Start, pause, and reset controls
+- 🌙 Minimal dark interface
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+```bash
+git clone https://github.com/bibasraigit/timer_counter.git
+cd timer_counter
+flutter pub get
+flutter run
+```
 
-A few resources to get you started if this is your first Flutter project:
+## Built With
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Flutter • Dart • Riverpod
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-# timer_counter
-# timer_counter
+## Privacy Policy
+
+[View Privacy Policy](https://bibasraigit.github.io/timer_counter/)
+
+---
+
+Made with ❤️ using Flutter.
